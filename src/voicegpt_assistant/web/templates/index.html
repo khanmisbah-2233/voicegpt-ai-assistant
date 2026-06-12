@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>VoiceGPT Assistant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+  </head>
+  <body>
+    <main
+      class="shell"
+      data-browser-stt="{{ 'true' if browser_stt else 'false' }}"
+      data-browser-tts="{{ 'true' if browser_tts else 'false' }}"
+      data-wake-word-enabled="{{ 'true' if wake_word_enabled else 'false' }}"
+      data-wake-words="{{ wake_words }}"
+    >
+      <section class="app-card">
+        <header class="toolbar">
+          <div class="brand">
+          <div class="brand-mark" aria-hidden="true">VG</div>
+          <div>
+            <h1>VoiceGPT Assistant</h1>
+              <p>Say “Hey Assistant” before a voice command, or type when needed.</p>
+          </div>
+          </div>
+          <div class="header-actions">
+            <div id="status" class="status">Ready</div>
+          </div>
+        </header>
+
+        {% if boot_error %}
+          <section class="boot-error">{{ boot_error }}</section>
+        {% endif %}
+
+        <section id="transcript" class="transcript" aria-live="polite">
+          <div id="emptyState" class="empty-state">
+            <div class="empty-mark" aria-hidden="true">AI</div>
+            <h2>How can I help you today?</h2>
+            <p>Start voice input with “Hey Assistant”, then ask your question.</p>
+          </div>
+        </section>
+
+        <form id="chatForm" class="composer">
+          <button id="recordButton" type="button" class="icon-button" title="Record voice" aria-label="Record voice">
+            <span class="mic-icon" aria-hidden="true"></span>
+          </button>
+          <input id="textInput" name="text" placeholder="Speak with the microphone or type if needed" autocomplete="off" />
+          <button class="send-button" type="submit">Send</button>
+        </form>
+      </section>
+      <audio id="replyAudio"></audio>
+    </main>
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+  </body>
+</html>

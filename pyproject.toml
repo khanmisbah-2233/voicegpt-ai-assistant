@@ -1,0 +1,33 @@
+[project]
+name = "voicegpt-assistant"
+version = "1.0.0"
+description = "Professional AI voice assistant using STT, an LLM API, and TTS."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "Flask>=3.0.0",
+    "numpy>=1.26.0",
+    "openai>=1.99.0",
+    "python-dotenv>=1.0.1",
+    "sounddevice>=0.4.6",
+    "soundfile>=0.12.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.6.0",
+]
+
+[project.scripts]
+voicegpt = "voicegpt_assistant.cli:main"
+voicegpt-web = "voicegpt_assistant.web.app:main"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
